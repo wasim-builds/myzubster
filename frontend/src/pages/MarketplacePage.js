@@ -188,10 +188,21 @@ const BASE_COPY={
   orderCancelled:'Request cancelled.',
   orderReference:'Order reference',
   statusRequested:'Pending approval',
-  statusAccepted:'Accepted',
-  statusRejected:'Declined',
-  statusCompleted:'Completed',
-  statusCancelled:'Cancelled',
+  statusAccepted:'Request accepted',
+  statusRejected:'Request declined',
+  statusCompleted:'Exchange completed',
+  statusCancelled:'Request cancelled',
+  completeOrder:'Complete exchange',
+  confirmRejectPrompt:'Are you sure you want to decline this request?',
+  confirmCancelPrompt:'Are you sure you want to cancel this request?',
+  confirmCompletePrompt:'Confirm that the exchange is complete and items/services were handed over?',
+  acceptedSellerGuideTitle:'Request accepted · Next steps',
+  acceptedSellerGuideDesc:'Coordinate meeting time, place or handover with the buyer via chat below. When done, click "Complete exchange".',
+  acceptedBuyerGuideTitle:'Request accepted by seller',
+  acceptedBuyerGuideDesc:'The seller accepted your request. Coordinate meeting place, delivery details, or time via chat below.',
+  directExchangeNoticeTitle:'Direct community exchanges',
+  directExchangeNoticeDesc:'Marketplace exchanges are coordinated directly between community members. Automated checkout and escrow are unvalidated in preview.',
+  requestStatusLabel:'Request status',
   duplicateRequestError:'You already have an open request for this listing.',
   viewMyRequests:'View my requests',
   viewIncomingRequests:'View incoming requests',
@@ -319,10 +330,21 @@ const C={
     orderCancelled:'Richiesta annullata.',
     orderReference:'Riferimento ordine',
     statusRequested:'In attesa di approvazione',
-    statusAccepted:'Accettata',
-    statusRejected:'Rifiutata',
-    statusCompleted:'Completata',
-    statusCancelled:'Annullata',
+    statusAccepted:'Richiesta accettata',
+    statusRejected:'Richiesta rifiutata',
+    statusCompleted:'Scambio completato',
+    statusCancelled:'Richiesta annullata',
+    completeOrder:'Completa scambio',
+    confirmRejectPrompt:'Sei sicuro di voler rifiutare questa richiesta?',
+    confirmCancelPrompt:'Sei sicuro di voler annullare questa richiesta?',
+    confirmCompletePrompt:'Confermi che lo scambio è completato e la consegna/ritiro è avvenuta con successo?',
+    acceptedSellerGuideTitle:'Richiesta accettata · Prossimi passi',
+    acceptedSellerGuideDesc:'Concorda con il compratore data, orario e luogo d’incontro o consegna tramite la chat qui sotto. Al termine, clicca su "Completa scambio".',
+    acceptedBuyerGuideTitle:'Richiesta accettata dal venditore',
+    acceptedBuyerGuideDesc:'Il venditore ha accettato la tua richiesta. Usa la chat qui sotto per concordare luogo, orario o dettagli di ritiro.',
+    directExchangeNoticeTitle:'Accordi diretti tra utenti',
+    directExchangeNoticeDesc:'Gli scambi si svolgono concordando i dettagli direttamente tra le parti (di persona o con accordo reciproco). Checkout ed escrow automatici non sono attivi in anteprima.',
+    requestStatusLabel:'Stato richiesta',
     duplicateRequestError:'Hai già una richiesta aperta per questo annuncio.',
     viewMyRequests:'Visualizza le mie richieste',
     viewIncomingRequests:'Visualizza richieste ricevute',
@@ -435,10 +457,21 @@ const C={
     orderCancelled:'Solicitud cancelada.',
     orderReference:'Referencia del pedido',
     statusRequested:'Pendiente de aprobación',
-    statusAccepted:'Aceptada',
-    statusRejected:'Rechazada',
-    statusCompleted:'Completada',
-    statusCancelled:'Cancelada',
+    statusAccepted:'Solicitud aceptada',
+    statusRejected:'Solicitud rechazada',
+    statusCompleted:'Intercambio completado',
+    statusCancelled:'Solicitud cancelada',
+    completeOrder:'Completar intercambio',
+    confirmRejectPrompt:'¿Seguro que deseas rechazar esta solicitud?',
+    confirmCancelPrompt:'¿Seguro que deseas cancelar esta solicitud?',
+    confirmCompletePrompt:'¿Confirmas que el intercambio se completó y se realizó la entrega con éxito?',
+    acceptedSellerGuideTitle:'Solicitud aceptada · Próximos pasos',
+    acceptedSellerGuideDesc:'Acuerda con el comprador fecha, hora y lugar de entrega mediante el chat. Al terminar, pulsa "Completar intercambio".',
+    acceptedBuyerGuideTitle:'Solicitud aceptada por el vendedor',
+    acceptedBuyerGuideDesc:'El vendedor aceptó tu solicitud. Usa el chat a continuación para coordinar lugar, hora o detalles de entrega.',
+    directExchangeNoticeTitle:'Acuerdos directos entre usuarios',
+    directExchangeNoticeDesc:'Los intercambios se coordinan directamente entre las partes. El checkout y el escrow automáticos no están activos en la vista previa.',
+    requestStatusLabel:'Estado de la solicitud',
     duplicateRequestError:'Ya tienes una solicitud abierta para este anuncio.',
     viewMyRequests:'Ver mis solicitudes',
     viewIncomingRequests:'Ver solicitudes recibidas',
@@ -551,10 +584,21 @@ const C={
     orderCancelled:'Demande annulée.',
     orderReference:'Référence de la commande',
     statusRequested:'En attente d’approbation',
-    statusAccepted:'Acceptée',
-    statusRejected:'Refusée',
-    statusCompleted:'Terminée',
-    statusCancelled:'Annulée',
+    statusAccepted:'Demande acceptée',
+    statusRejected:'Demande refusée',
+    statusCompleted:'Échange terminé',
+    statusCancelled:'Demande annulée',
+    completeOrder:'Terminer l’échange',
+    confirmRejectPrompt:'Êtes-vous sûr de vouloir refuser cette demande ?',
+    confirmCancelPrompt:'Êtes-vous sûr de vouloir annuler cette demande ?',
+    confirmCompletePrompt:'Confirmez-vous que l’échange est terminé et que la remise a eu lieu avec succès ?',
+    acceptedSellerGuideTitle:'Demande acceptée · Étapes suivantes',
+    acceptedSellerGuideDesc:'Convenez de la date, de l’heure et du lieu de rencontre ou de livraison via le chat ci-dessous. Une fois terminé, cliquez sur "Terminer l’échange".',
+    acceptedBuyerGuideTitle:'Demande acceptée par le vendeur',
+    acceptedBuyerGuideDesc:'Le vendeur a accepté votre demande. Utilisez le chat ci-dessous pour convenir du lieu, de l’heure ou des détails de remise.',
+    directExchangeNoticeTitle:'Accords directs entre utilisateurs',
+    directExchangeNoticeDesc:'Les échanges sont convenus directement entre les parties. Le paiement et l’escrow automatisés ne sont pas actifs en aperçu.',
+    requestStatusLabel:'État de la demande',
     duplicateRequestError:'Vous avez déjà une demande en cours pour cette annonce.',
     viewMyRequests:'Voir mes demandes',
     viewIncomingRequests:'Voir les demandes reçues',
@@ -695,6 +739,24 @@ const C={
     rejectOrder:'Ablehnen',
   }
 };
+
+function getOrderStatusConfig(status, t={}){
+  switch(status){
+    case 'REQUESTED':
+      return { label: t.statusRequested||'In attesa di approvazione', color: '#d97706', bg: 'rgba(245,158,11,.12)', border: '#f59e0b', icon: '⏳' };
+    case 'ACCEPTED':
+      return { label: t.statusAccepted||'Richiesta accettata', color: '#059669', bg: 'rgba(16,185,129,.12)', border: '#10b981', icon: '🤝' };
+    case 'COMPLETED':
+      return { label: t.statusCompleted||'Scambio completato', color: '#047857', bg: 'rgba(4,120,87,.15)', border: '#047857', icon: '✓' };
+    case 'REJECTED':
+      return { label: t.statusRejected||'Richiesta rifiutata', color: '#dc2626', bg: 'rgba(220,38,38,.12)', border: '#ef4444', icon: '✕' };
+    case 'CANCELLED':
+      return { label: t.statusCancelled||'Richiesta annullata', color: '#6b7280', bg: 'rgba(107,114,128,.12)', border: '#9ca3af', icon: '🚫' };
+    default:
+      return { label: status||'', color: '#888', bg: 'transparent', border: '#777', icon: '•' };
+  }
+}
+
 
 function authHeaders(extra={}){const token=localStorage.getItem('myzubster-token');return{...extra,...(token?{Authorization:`Bearer ${token}`}:{})}}
 
@@ -993,6 +1055,12 @@ function MarketplacePage(){
     }
   }
 
+  const handleOrderStatusAction=(id,status)=>{
+    if(status==='REJECTED'&&typeof window!=='undefined'&&window.confirm&&!window.confirm(t.confirmRejectPrompt||'Sei sicuro di voler rifiutare questa richiesta?'))return;
+    if(status==='CANCELLED'&&typeof window!=='undefined'&&window.confirm&&!window.confirm(t.confirmCancelPrompt||'Sei sicuro di voler annullare questa richiesta?'))return;
+    if(status==='COMPLETED'&&typeof window!=='undefined'&&window.confirm&&!window.confirm(t.confirmCompletePrompt||'Confermi che lo scambio è completato e la consegna/ritiro è avvenuta con successo?'))return;
+    updateOrderStatus(id,status);
+  };
   async function updateOrderStatus(orderId,nextStatus){
     setUpdatingOrderId(orderId);
     try{
@@ -1225,7 +1293,10 @@ function MarketplacePage(){
 
     {/* Real-time Order Messaging and Unread Notifications (PR #1689 & #1688) */}
     {localStorage.getItem('myzubster-token') && (
-      <MarketplaceInbox lang={lang} requestTarget={requestTarget} />
+      <>
+        <MarketplaceInbox lang={lang} requestTarget={requestTarget} />
+        <p style={{margin:'14px 0 0',padding:'8px 12px',borderRadius:8,background:'rgba(255,255,255,.03)',border:'1px dashed #444',fontSize:12,opacity:.85}}>🛡️ <strong>{t.directExchangeNoticeTitle||'Accordi diretti tra utenti'}:</strong> {t.directExchangeNoticeDesc||'Gli scambi si svolgono concordando i dettagli direttamente tra le parti (di persona o con accordo reciproco). Checkout ed escrow automatici non sono attivi in anteprima.'}</p>
+      </>
     )}
 
 
@@ -1292,7 +1363,7 @@ function MarketplacePage(){
                         <button
                           type="button"
                           disabled={isUpdating}
-                          onClick={()=>updateOrderStatus(order._id,'REJECTED')}
+                          onClick={()=>handleOrderStatusAction(order._id,'REJECTED')}
                           style={{background:'rgba(239,68,68,.12)',color:'#f87171',border:'1px solid #ef4444',borderRadius:8,padding:'7px 14px',fontWeight:700,cursor:isUpdating?'not-allowed':'pointer'}}
                         >
                           ✕ {t.decline}
@@ -1304,7 +1375,7 @@ function MarketplacePage(){
                         <button
                           type="button"
                           disabled={isUpdating}
-                          onClick={()=>updateOrderStatus(order._id,'COMPLETED')}
+                          onClick={()=>handleOrderStatusAction(order._id,'COMPLETED')}
                           style={{background:'#0284c7',color:'#fff',border:'none',borderRadius:8,padding:'7px 14px',fontWeight:700,cursor:isUpdating?'not-allowed':'pointer'}}
                         >
                           ★ {t.statusCompleted}
@@ -1312,7 +1383,7 @@ function MarketplacePage(){
                         <button
                           type="button"
                           disabled={isUpdating}
-                          onClick={()=>updateOrderStatus(order._id,'CANCELLED')}
+                          onClick={()=>handleOrderStatusAction(order._id,'CANCELLED')}
                           style={{background:'transparent',color:'#94a3b8',border:'1px solid #475569',borderRadius:8,padding:'7px 14px',cursor:isUpdating?'not-allowed':'pointer'}}
                         >
                           {t.cancelOrder}
@@ -1385,7 +1456,7 @@ function MarketplacePage(){
                       <button
                         type="button"
                         disabled={isUpdating}
-                        onClick={()=>updateOrderStatus(order._id,'CANCELLED')}
+                        onClick={()=>handleOrderStatusAction(order._id,'CANCELLED')}
                         style={{background:'rgba(239,68,68,.12)',color:'#f87171',border:'1px solid #ef4444',borderRadius:8,padding:'7px 14px',fontWeight:700,cursor:isUpdating?'not-allowed':'pointer'}}
                       >
                         {t.cancelOrder}
@@ -1658,6 +1729,7 @@ export{
   filterDemoSellers,
   isDemoDeepLink,
   getInitialCategory,
-  resolveFilterCategories
+  resolveFilterCategories,
+  getOrderStatusConfig
 };
 export default MarketplacePage;
