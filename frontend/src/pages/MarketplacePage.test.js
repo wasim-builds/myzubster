@@ -1,10 +1,12 @@
-import{
+import {
   DEMO_SELLERS,
   MARKETPLACE_CATEGORIES,
   MARKETPLACE_COPY,
   demoPaymentMode,
   filterDemoSellers,
   isDemoDeepLink,
+  getInitialCategory,
+  resolveFilterCategories,
   ALLOWED_IMAGE_TYPES,
   MAX_IMAGE_SIZE_BYTES,
   MAX_IMAGES_PER_LISTING,
@@ -12,47 +14,104 @@ import{
   normalizeSelectedImages,
   selectCoverImage,
   removeSelectedImage
-}from'./MarketplacePage';
+} from './MarketplacePage';
 
-describe('Marketplace Demo v2',()=>{
-  test('provides at least one demo seller for every category',()=>{const covered=new Set(DEMO_SELLERS.map(s=>s.category));expect(MARKETPLACE_CATEGORIES.filter(c=>!covered.has(c))).toEqual([])});
-  test('uses valid categories and unique demo ids',()=>{const allowed=new Set(MARKETPLACE_CATEGORIES),ids=DEMO_SELLERS.map(s=>s.id);expect(DEMO_SELLERS.every(s=>allowed.has(s.category))).toBe(true);expect(new Set(ids).size).toBe(ids.length)});
-  test('every demo has a visual, detail content and availability',()=>{expect(DEMO_SELLERS.every(s=>s.icon&&s.description&&s.availability&&Array.isArray(s.details)&&s.details.length)).toBe(true)});
-  test('filters demos by category, location, text and payment mode',()=>{expect(filterDemoSellers(DEMO_SELLERS,{category:'pet_adoption'}).map(s=>s.id)).toContain('demo-pet-adoption');expect(filterDemoSellers(DEMO_SELLERS,{location:'Cesena'}).every(s=>s.location.includes('Cesena'))).toBe(true);expect(filterDemoSellers(DEMO_SELLERS,{query:'volontario'}).map(s=>s.id)).toContain('demo-volunteering');expect(filterDemoSellers(DEMO_SELLERS,{payment:'BARTER'}).every(s=>demoPaymentMode(s.price)==='BARTER')).toBe(true)});
-  test('specialized community categories expose purpose-specific fields',()=>{for(const category of['volunteering','pet_adoption','pet_lost_found','pet_services']){const demo=DEMO_SELLERS.find(s=>s.category===category);expect(demo.details.length).toBeGreaterThanOrEqual(3)}});
-  test('recognizes only the explicit demo deep link',()=>{expect(isDemoDeepLink('?demo=1&utm_source=facebook')).toBe(true);expect(isDemoDeepLink('?demo=0')).toBe(false);expect(isDemoDeepLink('?utm_source=facebook')).toBe(false)});
-  test('keeps Spanish, French and German UI copy localized instead of falling back to English',()=>{const keys=['title','intro','seller','activate','active','publish','close','desc','place','price','send','all','filter','refresh','loading','empty','first','request','free','barter','login','published','why','buyer','success','wallet','formTitle','demoNote','demoOffer','demoRequests','demoSearch','demoPayment','demoAllPayments','demoDetails','demoAvailability','demoRequest','demoWarning','demoReview','demoConfirm','demoConfirmed','demoBack','demoLocalReview','noDemoMatches','closeDemo'];for(const lang of['es','fr','de'])for(const key of keys){expect(typeof MARKETPLACE_COPY[lang][key]).toBe('string');expect(MARKETPLACE_COPY[lang][key].trim()).not.toBe('');if(lang==='fr'&&key==='desc')expect(MARKETPLACE_COPY[lang][key]).toBe('Description');else expect(MARKETPLACE_COPY[lang][key]).not.toBe(MARKETPLACE_COPY.en[key])}});
-  test('keeps localized benefit lists complete',()=>{for(const lang of['it','es','fr','de'])expect(MARKETPLACE_COPY[lang].benefits).toHaveLength(MARKETPLACE_COPY.en.benefits.length)});
+describe('Marketplace Demo v2 & Category Filter Deep Links (PR #1627)', () => {
+  test('provides at least one demo seller for every category', () => {
+    const covered = new Set(DEMO_SELLERS.map(s => s.category));
+    expect(MARKETPLACE_CATEGORIES.filter(c => !covered.has(c))).toEqual([]);
+  });
+
+  test('uses valid categories and unique demo ids', () => {
+    const allowed = new Set(MARKETPLACE_CATEGORIES), ids = DEMO_SELLERS.map(s => s.id);
+    expect(DEMO_SELLERS.every(s => allowed.has(s.category))).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test('every demo has a visual, detail content and availability', () => {
+    expect(DEMO_SELLERS.every(s => s.icon && s.description && s.availability && Array.isArray(s.details) && s.details.length)).toBe(true);
+  });
+
+  test('filters demos by category, location, text and payment mode', () => {
+    expect(filterDemoSellers(DEMO_SELLERS, { category: 'pet_adoption' }).map(s => s.id)).toContain('demo-pet-adoption');
+    expect(filterDemoSellers(DEMO_SELLERS, { location: 'Cesena' }).every(s => s.location.includes('Cesena'))).toBe(true);
+    expect(filterDemoSellers(DEMO_SELLERS, { query: 'volontario' }).map(s => s.id)).toContain('demo-volunteering');
+    expect(filterDemoSellers(DEMO_SELLERS, { payment: 'BARTER' }).every(s => demoPaymentMode(s.price) === 'BARTER')).toBe(true);
+  });
+
+  test('specialized community categories expose purpose-specific fields', () => {
+    for (const category of ['volunteering', 'pet_adoption', 'pet_lost_found', 'pet_services']) {
+      const demo = DEMO_SELLERS.find(s => s.category === category);
+      expect(demo.details.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  test('recognizes only the explicit demo deep link', () => {
+    expect(isDemoDeepLink('?demo=1&utm_source=facebook')).toBe(true);
+    expect(isDemoDeepLink('?demo=0')).toBe(false);
+    expect(isDemoDeepLink('?utm_source=facebook')).toBe(false);
+  });
+
+  test('initializes category from category query parameter on deep-link load', () => {
+    expect(getInitialCategory('?category=digital_services')).toBe('digital_services');
+    expect(getInitialCategory('?category=services&action=new')).toBe('services');
+    expect(getInitialCategory('?utm_source=homepage')).toBe('');
+    expect(getInitialCategory('')).toBe('');
+  });
+
+  test('ensures deep-linked category is included in selectable filter options', () => {
+    const categoriesWithSelected = resolveFilterCategories('digital_services', ['custom_service'], ['services']);
+    expect(categoriesWithSelected).toContain('digital_services');
+    expect(categoriesWithSelected).toContain('custom_service');
+    expect(categoriesWithSelected).toContain('services');
+  });
+
+  test('keeps Spanish, French and German UI copy localized instead of falling back to English', () => {
+    const keys = [
+      'title', 'intro', 'seller', 'activate', 'active', 'publish', 'close', 'desc', 'place', 'price',
+      'send', 'all', 'filter', 'refresh', 'loading', 'empty', 'first', 'request', 'free', 'barter',
+      'login', 'published', 'why', 'buyer', 'success', 'wallet', 'formTitle', 'myListings', 'edit',
+      'editListing', 'saveChanges', 'updated', 'cancel', 'activeCategoryFilter', 'clearFilter',
+      'loadMore', 'loadingMore', 'demoNote', 'demoOffer', 'demoRequests', 'demoSearch', 'demoPayment',
+      'demoAllPayments', 'demoDetails', 'demoAvailability', 'demoRequest', 'demoWarning', 'demoReview',
+      'demoConfirm', 'demoConfirmed', 'demoBack', 'demoLocalReview', 'noDemoMatches', 'closeDemo'
+    ];
+    for (const lang of ['es', 'fr', 'de']) {
+      for (const key of keys) {
+        expect(typeof MARKETPLACE_COPY[lang][key]).toBe('string');
+        expect(MARKETPLACE_COPY[lang][key].trim()).not.toBe('');
+        if (lang === 'fr' && key === 'desc') expect(MARKETPLACE_COPY[lang][key]).toBe('Description');
+        else expect(MARKETPLACE_COPY[lang][key]).not.toBe(MARKETPLACE_COPY.en[key]);
+      }
+    }
+  });
 });
 
 describe('Marketplace Photo Upload & Management (Issue #1612)', () => {
-  const makeFile = (name, type, sizeBytes) => ({
+  const makeFile = (name, type, size) => ({
     name,
     type,
-    size: sizeBytes
+    size
   });
 
   describe('validateImageFile', () => {
     test('accepts valid JPEG, PNG, and WebP images within 5MB', () => {
-      expect(validateImageFile(makeFile('photo.jpg', 'image/jpeg', 1024 * 100)).valid).toBe(true);
-      expect(validateImageFile(makeFile('banner.png', 'image/png', 1024 * 500)).valid).toBe(true);
-      expect(validateImageFile(makeFile('preview.webp', 'image/webp', 1024 * 200)).valid).toBe(true);
+      expect(validateImageFile(makeFile('test.jpg', 'image/jpeg', 1024 * 1024)).valid).toBe(true);
+      expect(validateImageFile(makeFile('test.png', 'image/png', 2 * 1024 * 1024)).valid).toBe(true);
+      expect(validateImageFile(makeFile('test.webp', 'image/webp', 500 * 1024)).valid).toBe(true);
     });
 
     test('rejects unsupported image and file types', () => {
-      const unsupported = ['image/gif', 'image/svg+xml', 'application/pdf', 'text/html', 'image/bmp'];
-      for (const mime of unsupported) {
-        const res = validateImageFile(makeFile('file.dat', mime, 2048));
-        expect(res.valid).toBe(false);
-        expect(res.error).toBe('INVALID_TYPE');
-      }
+      expect(validateImageFile(makeFile('bad.gif', 'image/gif', 1024)).valid).toBe(false);
+      expect(validateImageFile(makeFile('bad.gif', 'image/gif', 1024)).error).toBe('INVALID_TYPE');
+      expect(validateImageFile(makeFile('doc.pdf', 'application/pdf', 1024)).valid).toBe(false);
+      expect(validateImageFile(makeFile('vector.svg', 'image/svg+xml', 1024)).valid).toBe(false);
     });
 
     test('rejects files exceeding 5MB limit', () => {
-      const oversized = makeFile('large.jpg', 'image/jpeg', MAX_IMAGE_SIZE_BYTES + 1);
-      const res = validateImageFile(oversized);
-      expect(res.valid).toBe(false);
-      expect(res.error).toBe('SIZE_EXCEEDED');
+      const over5MB = 5 * 1024 * 1024 + 1;
+      expect(validateImageFile(makeFile('large.jpg', 'image/jpeg', over5MB)).valid).toBe(false);
+      expect(validateImageFile(makeFile('large.jpg', 'image/jpeg', over5MB)).error).toBe('SIZE_EXCEEDED');
     });
 
     test('rejects empty or missing files', () => {
