@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   getTotalUnreadCount,
   listMessages,
@@ -9,7 +8,6 @@ import {
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3000';
 
 function InboxPage() {
-  const navigate = useNavigate();
   const [channels, setChannels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

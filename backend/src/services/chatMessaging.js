@@ -313,7 +313,7 @@ async function listMessages({
   if (
     !(await canAccessChannel({ channel, userId: actorUserId, role: actorRole }))
   )
-    return { valid: false, status: 403, "Channel access denied" };
+    return { valid: false, status: 403, error: "Channel access denied" };
   const query = { channelId: channel.channelId };
   if (after) query.createdAt = { $gt: new Date(after) };
   const messages = await ChatMessage.find(query)
